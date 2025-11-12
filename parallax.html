@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Scroll Parallax</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: sans-serif;
+  }
+
+  section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+  }
+
+  .parallax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150%;
+    background-size: cover;
+    background-position: center;
+    transform: translateY(0);
+    will-change: transform;
+  }
+
+  .overlay {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<section>
+  <div class="parallax" data-speed="0.4" style="background-image: url('https://cdn.prod.website-files.com/67195de2eb5750905deac391/676a6ab5d7fa5e75b0d768ad_Hero-1.jpg');"></div>
+  <div class="overlay">EARTH 01</div>
+</section>
+
+<section>
+  <div class="parallax" data-speed="0.6" style="background-image: url('https://cdn.prod.website-files.com/67195de2eb5750905deac391/676a6281d1ebce5fb0ec529b_Hero-2.jpg');"></div>
+  <div class="overlay">EARTH 02</div>
+</section>
+
+<section>
+  <div class="parallax" data-speed="0.8" style="background-image: url('https://cdn.prod.website-files.com/67195de2eb5750905deac391/676a6282ea5023dd36dd7527_Hero-3.jpg');"></div>
+  <div class="overlay">EARTH 03</div>
+</section>
+
+<script>
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    document.querySelectorAll(".parallax").forEach(layer => {
+      const speed = parseFloat(layer.dataset.speed);
+      layer.style.transform = `translateY(${scrollY * speed * -0.3}px)`;
+    });
+  });
+</script>
+
+</body>
+</html>
